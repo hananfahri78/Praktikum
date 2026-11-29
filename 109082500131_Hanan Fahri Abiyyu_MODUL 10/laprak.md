@@ -29,11 +29,11 @@ BST merupakan struktur data non-linier dengan himpunan node berhingga yang bisa 
 Binary search tree yang mempunyai ketentuan bahwa maximum perbedaan height antara subtree kiri dan subtree kanan adalah 1 [1].
 
 ##### E. Heap Tree
-Heap terdiri dari dua jumlah, yaitu Minimum dan Maksimum Heap.
+Heap terdiri dari dua jenis, yaitu Minimum dan Maximum Heap.
 <br>
 1. Minimum Heap: jika parent-nya selalu lebih kecil daripada kedua children-nya.
 <br>
-2. Maksimum Heap: jika parent-nya selalu lebih besar daripada kedua children-nya.
+2. Maximum Heap: jika parent-nya selalu lebih besar daripada kedua children-nya.
 
 ## Guided
 
@@ -758,9 +758,8 @@ int main() {
 ![Screenshot Output Unguided 1_3](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output3.png)
 
 Penjelasan unguided 1 :
-Pada latihan ini, program dibuat dengan memanfaatkan Binary Search Tree untuk menyimpan bilangan bulat, dan terdiri dari tiga soal yang dijalankan pada main. Soal pertama membuat ADT Binary Search Tree dengan fungsi alokasi, insertNode, findNode, dan printInOrder. Soal kedua menghitung jumlah node, total semua angka, dan kedalaman tree. Soal ketiga menampilkan tree dengan urutan preorder dan postorder. Setiap node berisi satu angka dan dua pointer, yaitu left dan right. Angka yang lebih kecil diletakkan di kiri, angka yang lebih besar di kanan, dan angka yang sama dengan node yang sudah ada diabaikan. Kode dibagi menjadi tiga file: bst.h untuk deklarasi, bst.cpp untuk isi fungsi, dan main.cpp untuk menjalankan ketiga soal.
+Pada latihan ini, program dibuat dengan memanfaatkan Binary Search Tree untuk menyimpan bilangan bulat, dan terdiri dari tiga soal yang dijalankan pada main. Soal pertama membuat ADT Binary Search Tree dengan fungsi alokasi, insertNode, findNode, dan printInOrder. Soal kedua menghitung jumlah node, total semua angka, dan kedalaman tree. Soal ketiga menampilkan tree dengan urutan preorder dan postorder. Setiap node berisi satu angka dan dua pointer, yaitu left dan right. Angka yang lebih kecil diletakkan di kiri, angka yang lebih besar di kanan, dan angka yang sama dengan node yang sudah ada diabaikan. Kode dibagi menjadi tiga file: bstree.h untuk deklarasi, bstree.cpp untuk isi fungsi, dan main.cpp untuk menjalankan ketiga soal.
 
-## Kesimpulan
 ## Kesimpulan
 Dari praktikum Modul 10 tentang Tree, saya belajar bahwa data tidak harus disimpan berurutan seperti pada list, stack, atau queue. Pada tree, data tersusun bercabang dari satu root, dan Binary Search Tree memanfaatkan aturan kiri lebih kecil, kanan lebih besar agar setiap pencarian dan penyisipan hanya mengikuti satu jalur. Saya juga menyadari bahwa rekursif cocok untuk struktur ini, karena setiap subtree bentuknya sama dengan tree utama. Fungsi insert, find, hitung jumlah node, total angka, dan kedalaman cukup ditulis dengan kondisi berhenti saat node Nil, lalu memanggil dirinya sendiri ke anak kiri dan kanan. Untuk traversal, inorder menampilkan data terurut naik, sedangkan preorder dan postorder berbeda hanya pada letak perintah cetak.
 
