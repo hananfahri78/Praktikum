@@ -726,15 +726,15 @@ int main() {
 
 ##### Output 1 Balik Stack
 
-![Screenshot Output Unguided 1_1](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%208/Output%20Un/Output1.png)
+![Screenshot Output Unguided 1_1](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output1.png)
 
 ##### Output 2 Ascending
 
-![Screenshot Output Unguided 1_2](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%208/Output%20Un/Output2.png)
+![Screenshot Output Unguided 1_2](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output2.png)
 
 ##### Output 3 Get Input 
 
-![Screenshot Output Unguided 1_3](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%208/Output%20Un/Output3.png)
+![Screenshot Output Unguided 1_3](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output3.png)
 
 Penjelasan unguided 1 :
 Program latihan ini mengimplementasikan struktur data Queue berbasis array dengan kapasitas maksimalnya 5. Terdapat pengecekan antrean kosong menggunakan isEmptyQueue, antrean penuh menggunakan isFullQueue, melalui createQueue, serta pencetakan posisi indeks dan isi antrean menggunakan printInfo yang disusun secara modular pada file queue.h, queue.cpp, dan main.cpp.
