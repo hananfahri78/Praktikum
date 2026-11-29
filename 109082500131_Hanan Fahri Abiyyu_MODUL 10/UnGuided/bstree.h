@@ -1,5 +1,5 @@
-#ifndef BST_H
-#define BST_H
+#ifndef BSTREE_H
+#define BSTREE_H
 #define Nil NULL
 #include <iostream>
 using namespace std;

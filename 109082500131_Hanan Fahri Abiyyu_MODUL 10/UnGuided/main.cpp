@@ -1,4 +1,4 @@
-#include "bst.h"
+#include "bstree.h"
 
 int main() {
 

@@ -1,4 +1,4 @@
-#include "bst.h"
+#include "bstree.h"
 
 address alokasi(infotype x) {
     address B = new Node;

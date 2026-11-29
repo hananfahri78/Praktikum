@@ -572,11 +572,11 @@ Fungsi yang dibuat mencakup insertNode, searchByData, deleteNode, tiga traversal
 
 ### 1. Latihan 
 
-#### bst.h
+#### bstree.h
 
 ```C++
-#ifndef BST_H
-#define BST_H
+#ifndef BSTREE_H
+#define BSTREE_H
 #define Nil NULL
 #include <iostream>
 using namespace std;
@@ -604,9 +604,9 @@ void printPostOrder(address root);
 #endif
 ```
 
-#### bst.cpp
+#### bstree.cpp
 ```C++
-#include "bst.h"
+#include "bstree.h"
 
 address alokasi(infotype x) {
     address B = new Node;
@@ -703,7 +703,7 @@ void printPostOrder(address root){
 
 #### main.cpp
 ```C++
-#include "bst.h"
+#include "bstree.h"
 
 int main() {
 
@@ -745,15 +745,15 @@ int main() {
 ```
 ### Output Unguided 1 :
 
-##### Output 1 Balik Stack
+##### Output 1 
 
 ![Screenshot Output Unguided 1_1](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output1.png)
 
-##### Output 2 Ascending
+##### Output 2 
 
 ![Screenshot Output Unguided 1_2](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output2.png)
 
-##### Output 3 Get Input 
+##### Output 3 
 
 ![Screenshot Output Unguided 1_3](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output3.png)
 
