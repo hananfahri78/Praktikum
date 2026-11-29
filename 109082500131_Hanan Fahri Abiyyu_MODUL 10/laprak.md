@@ -6,13 +6,34 @@
 
 ### A. Tree (Pohon) <br/>
 
-Queue atau antrean adalah salah satu jenis struktur data linear yang menerapkan prinsip FIFO (First In First Out), yaitu elemen yang pertama masuk akan menjadi elemen yang pertama keluar. Konsep tersebut dapat ditemukan dalam kehidupan nyata, seperti antrean pada loket layanan publik, antrean kasir, dan antrean data dalam transmisi jaringan komputer [2].
+Tree digambarkan sebagai suatu graph tak berarah terhubung dan tidak terhubung dan tidak mengandung sirkuit [1].
 
-#### Operasi-Operasi dalam Queue
-Dalam queue terdapat dua operasi utama, yaitu Enqueue (penyisipan) dan Dequeue (pengambilan/penghapusan) [1]. Enqueue adalah operasi untuk menambahkan elemen ke bagian belakang antrean, sementara Dequeue adalah operasi untuk menghapus elemen dari bagian depan [2].
+Jenis-jenis Tree:
 
-#### Struktur Queue 
-Struktur queue terdiri dari dua pointer utama, yaitu front dan rear. Pointer front menunjukkan elemen pertama dalam antrean, sedangkan rear menunjukkan elemen terakhir yang ditambahkan. Elemen-elemen yang berada di antara front dan rear merupakan elemen aktif dalam antrian. Saat operasi dequeue dilakukan, elemen di posisi front akan dihapus dan pointer front bergerak maju. Sebaliknya, saat enqueue dilakukan, pointer rear akan berpindah ke posisi berikutnya [2]. 
+#### 1. Ordered Tree
+Pohon yang urutan anak-anaknya penting.
+
+#### 2. Binary Tree
+Terdapat beberapa Binary Tree, antara lain:
+
+##### A. Complete Binary Tree
+Suatu binary tree dapat dikatakan lengkap (complete), jika pada setiap level yang mempunyai jumlah maksimum dari kemungkinan node yang dapat dipunyai, dengan pengecualian node terakhir [1].
+
+##### B. Extended Binary Tree
+Suatu binary tree yang terdiri atas tree T yang masing-masing node-nya terdiri dari tepat 0 atau 2 children [1].
+
+##### C. Binary Search Tree
+BST merupakan struktur data non-linier dengan himpunan node berhingga yang bisa berupa himpunan kosong atau terdiri dari satu root beserta 2 subtree, kanan dan kiri [2].
+
+##### D. AVL Tree
+Binary search tree yang mempunyai ketentuan bahwa maximum perbedaan height antara subtree kiri dan subtree kanan adalah 1 [1].
+
+##### E. Heap Tree
+Heap terdiri dari dua jumlah, yaitu Minimum dan Maksimum Heap.
+<br>
+1. Minimum Heap: jika parent-nya selalu lebih kecil daripada kedua children-nya.
+<br>
+2. Maksimum Heap: jika parent-nya selalu lebih besar daripada kedua children-nya.
 
 ## Guided
 
@@ -542,9 +563,9 @@ int main()
 }
 ```
 
-Program di atas merupakan implementasi struktur data Queue menggunakan konsep Linked list yang berprinsip FIFO (First In First Out). Dalam implementasinya, program dibagi menjadi 3 file, meliputi queue.h (head), queue.cpp (logic), main.cpp (Execution). Struktur antreannya menggunakan node berisi data nama dan pointer penghubung yang diatur melalui penunjuk bagian depan serta belakang (head and tail), lengkap dengan pengecekan kondisi kosong maupun full.
+Membuat program Binary Search Tree untuk menyimpan bilangan bulat. Setiap node menyimpan satu angka dan dua pointer, yaitu left dan right. Angka yang lebih kecil masuk ke subtree kiri, dan angka yang lebih besar masuk ke subtree kanan. Program dibagi menjadi bst.h untuk struktur dan deklarasi fungsi, bst.cpp untuk isi fungsi, dan main.cpp untuk menu.
 
-Operasi utamanya mencakup inisialisasi antrean kosong, penambahan data di belakang, penghapusan data dari head, penampilan seluruh elemen, serta pembersihan antrean. Seluruh fitur tersebut dijalankan di main.cpp melalui skenario pengisian data nama, pemeriksaan isi antrean, penghapusan beberapa elemen, dan pengosongan antrean di akhir program.
+Fungsi yang dibuat mencakup insertNode, searchByData, deleteNode, tiga traversal (preOrder, inOrder, postOrder), mostLeft, mostRight, size, height, dan deleteTree. Sebagian besar fungsi berjalan secara rekursif, dan searchByData menggunakan perulangan while untuk menampilkan parent, sibling, dan anak dari node yang dicari. Fungsi deleteNode menangani node daun, node dengan satu anak, dan node dengan dua anak yang digantikan oleh node paling kiri di subtree kanan. Menu di main.cpp memanggil semua fungsi tersebut dan mengecek lebih dulu apakah tree kosong.
 
 
 ## Unguided
@@ -737,20 +758,15 @@ int main() {
 ![Screenshot Output Unguided 1_3](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output3.png)
 
 Penjelasan unguided 1 :
-Program latihan ini mengimplementasikan struktur data Queue berbasis array dengan kapasitas maksimalnya 5. Terdapat pengecekan antrean kosong menggunakan isEmptyQueue, antrean penuh menggunakan isFullQueue, melalui createQueue, serta pencetakan posisi indeks dan isi antrean menggunakan printInfo yang disusun secara modular pada file queue.h, queue.cpp, dan main.cpp.
-
-Pada pengerjaan latihan soal ini, dibagi berdasarkan 3 alternatif seperti yang tertera pada modul, yaitu alternatif 1, alternatif 2, dan alternatif 3. 
-
-Alternatif 1 (head tetap di 0 saat terisi), isFullQueue memeriksa Q.tail == MAX - 1, enqueue memajukan Q.tail, sedangkan dequeue mengambil elemen terdepan lalu menggeser elemen berikutnya ke kiri dan menurunkan Q.tail (atau mereset ke -1 jika elemen terakhir dihapus). Selanjutnya Alternatif 2 (head dan tail bergerak), dequeue hanya memajukan Q.head tanpa pergeseran elemen, sementara enqueue menangani kondisi penuh absolut (Q.head == 0 && Q.tail == MAX - 1) serta kondisi "penuh semu" dengan menggeser sisa elemen ke indeks awal agar ruang kosong di depan dapat dimanfaatkan kembali. Terakhir Alternatif 3 (circular queue), indeks head dan tail bergerak melingkar menggunakan operasi modulo % MAX, dengan pengecekan penuh ((Q.tail + 1) % MAX == Q.head) serta penelusuran cetak yang mengikuti alur melingkar hingga Q.tail. 
-
-Semua mekanisme tersebut diuji pada file main.cpp melalui rangkaian operasi enqueue, dequeue, dan printInfo untuk mengamati perubahan posisi head dan tail beserta isi antrean pada tiap langkah.
+Pada latihan ini, program dibuat dengan memanfaatkan Binary Search Tree untuk menyimpan bilangan bulat, dan terdiri dari tiga soal yang dijalankan pada main. Soal pertama membuat ADT Binary Search Tree dengan fungsi alokasi, insertNode, findNode, dan printInOrder. Soal kedua menghitung jumlah node, total semua angka, dan kedalaman tree. Soal ketiga menampilkan tree dengan urutan preorder dan postorder. Setiap node berisi satu angka dan dua pointer, yaitu left dan right. Angka yang lebih kecil diletakkan di kiri, angka yang lebih besar di kanan, dan angka yang sama dengan node yang sudah ada diabaikan. Kode dibagi menjadi tiga file: bst.h untuk deklarasi, bst.cpp untuk isi fungsi, dan main.cpp untuk menjalankan ketiga soal.
 
 ## Kesimpulan
-Melalui praktikum Modul 8 mengenai Queue (antrean), saya memahami bagaimana cara kerja penyimpanan data dengan prinsip FIFO (First In, First Out). Pada materi ini, pengimplementasiannya dapat dilakukan menggunakan array dengan pengelolaan indeks head dan tail (mulai dari pergeseran elemen, pergerakan indeks dengan penanganan kondisi penuh semu, hingga circular queue) maupun menggunakan linked list dengan penanda head dan tail untuk operasi enqueue dan dequeue.
+## Kesimpulan
+Dari praktikum Modul 10 tentang Tree, saya belajar bahwa data tidak harus disimpan berurutan seperti pada list, stack, atau queue. Pada tree, data tersusun bercabang dari satu root, dan Binary Search Tree memanfaatkan aturan kiri lebih kecil, kanan lebih besar agar setiap pencarian dan penyisipan hanya mengikuti satu jalur. Saya juga menyadari bahwa rekursif cocok untuk struktur ini, karena setiap subtree bentuknya sama dengan tree utama. Fungsi insert, find, hitung jumlah node, total angka, dan kedalaman cukup ditulis dengan kondisi berhenti saat node Nil, lalu memanggil dirinya sendiri ke anak kiri dan kanan. Untuk traversal, inorder menampilkan data terurut naik, sedangkan preorder dan postorder berbeda hanya pada letak perintah cetak.
 
 ## Referensi
 
 <br>
-[1] Fakultas Informatika, Telkom University, “Modul 8: Queue,” dalam Modul Praktikum Struktur Data, Bandung, Indonesia: Telkom University, 2026, hlm. 59–65.
+[1] Fakultas Informatika, Telkom University, “Modul 10: Tree,” dalam Modul Praktikum Struktur Data, Bandung, Indonesia: Telkom University, 2026, hlm. 77–89.
 <br>
-[2] A. Trijayanti, I. Aulia, N. Khairunisa, F. A. H. Purba, and I. Gunawan, "Implementasi Struktur Data Antrian Queue dalam Sistem Penjadwalan Proses pada Sistem Operasi," Jurnal Publikasi Teknik Informatika, vol. 4, no. 2, pp. 48–53, May 2025.
+[2] C. S. Khese and A. Priyadarshi, "Binary Search Tree and Its Applications: A Survey," International Journal on Recent and Innovation Trends in Computing and Communication, vol. 3, no. 11, pp. 6200-6203, Nov. 2015.
