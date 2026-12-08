@@ -13,14 +13,12 @@ Struktur MLL node parent, umumnya memiliki data field, pointer ke node parent be
 ### B. Operasi Pada Multi Linked List 
 Operasi yang digunakan pada MLL, mirip dengan operasi yang digunkan pada Singly Linked list, dan Doubly Linked list.
 
-#### Insert
-<br>
+#### 1. Insert
 A. Insert Child: Penambahan suatu node berisi nilai dan pointer yang mengarah ke node lainnya pada sublist (list anak). Dalam penambahan elemen anak, harus diketahui terlebih dahulu elemen induknya.
 <br>
 B. Insert Parent: Penambahan suatu node berisi nilai dan pointer yang mengarah ke node lainnya pada List utama (list induk).
 
-#### Delete 
-<br>
+#### 2. Delete
 A. Delete Child: Penghapusan node pada sublist (list anak). Sama dengan insert child, harus diketahui terlebih dahulu induknya, agar pengoperasian dapat dijalankan.
 <br>
 B. Delete Parent: Penghapusan node pada list utama (induk). Pada kondisi ini, jika suatu node induk dihapus, maka node child yang terhubung juga akan ikut terhapus semuanya.  
