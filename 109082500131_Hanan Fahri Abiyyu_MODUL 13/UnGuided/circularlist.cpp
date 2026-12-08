@@ -33,7 +33,7 @@ void insertFirst(List &L, address P) {
 }
 
 void insertAfter(List &L, address Prec, address P) {
-    if (P != Nil) {
+    if (Prec != Nil) {
         P->next = Prec->next;
         Prec->next = P;
     }else{

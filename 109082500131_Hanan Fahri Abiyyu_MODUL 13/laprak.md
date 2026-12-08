@@ -888,10 +888,9 @@ int main()
 }
 ```
 
-Membuat program Binary Search Tree untuk menyimpan bilangan bulat. Setiap node menyimpan satu angka dan dua pointer, yaitu left dan right. Angka yang lebih kecil masuk ke subtree kiri, dan angka yang lebih besar masuk ke subtree kanan. Program dibagi menjadi bst.h untuk struktur dan deklarasi fungsi, bst.cpp untuk isi fungsi, dan main.cpp untuk menu.
+Program ini mengimplementasikan multi linked list berbasis doubly linked list untuk menyimpan menu restoran, dengan kategori sebagai parent dan makanan sebagai child. Setiap nodeParent menyimpan idKategori, namaKategori, pointer next dan prev, serta L_Anak yang berisi pointer first dan last ke list child. Setiap nodeChild menyimpan idMakanan, namaMakanan, dan harga. Program terbagi menjadi tiga file: mll.h untuk deklarasi struktur dan fungsi, mll.cpp untuk implementasi operasi, dan main.cpp untuk pengujian.
 
-Fungsi yang dibuat mencakup insertNode, searchByData, deleteNode, tiga traversal (preOrder, inOrder, postOrder), mostLeft, mostRight, size, height, dan deleteTree. Sebagian besar fungsi berjalan secara rekursif, dan searchByData menggunakan perulangan while untuk menampilkan parent, sibling, dan anak dari node yang dicari. Fungsi deleteNode menangani node daun, node dengan satu anak, dan node dengan dua anak yang digantikan oleh node paling kiri di subtree kanan. Menu di main.cpp memanggil semua fungsi tersebut dan mengecek lebih dulu apakah tree kosong.
-
+Operasi yang tersedia meliputi pembuatan list, pengecekan list kosong, alokasi dan dealokasi memori, penyisipan dan penghapusan (first, last, dan after) pada parent maupun child, pencarian dan pembaruan data berdasarkan ID, pencetakan (printStrukturMLL, printListInduk, dan printListAnak), serta penghapusan seluruh list. Saat parent dihapus melalui deleteFirstParent, deleteLastParent, deleteAfterParent, atau hapusListInduk, semua child di dalamnya dihapus terlebih dahulu, kemudian parent-nya didealokasi. Di main.cpp, program membuat kategori dan menu, menampilkan data awal, mencari dan memperbarui data berdasarkan ID, menghapus child dan parent, lalu menampilkan hasil akhir.
 
 ## Unguided
 
@@ -984,7 +983,7 @@ void insertFirst(List &L, address P) {
 }
 
 void insertAfter(List &L, address Prec, address P) {
-    if (P != Nil) {
+    if (Prec != Nil) {
         P->next = Prec->next;
         Prec->next = P;
     }else{
@@ -1158,13 +1157,15 @@ int main() {
 
 ##### Output 1 
 
-![Screenshot Output Unguided 1_1](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2010/Output%20Un/Output1.png)
+![Screenshot Output Unguided 1_1](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2013/Output%20Un/CircularList.png)
 
 Penjelasan unguided 1 :
-Pada latihan ini, program dibuat dengan memanfaatkan Binary Search Tree untuk menyimpan bilangan bulat, dan terdiri dari tiga soal yang dijalankan pada main. Soal pertama membuat ADT Binary Search Tree dengan fungsi alokasi, insertNode, findNode, dan printInOrder. Soal kedua menghitung jumlah node, total semua angka, dan kedalaman tree. Soal ketiga menampilkan tree dengan urutan preorder dan postorder. Setiap node berisi satu angka dan dua pointer, yaitu left dan right. Angka yang lebih kecil diletakkan di kiri, angka yang lebih besar di kanan, dan angka yang sama dengan node yang sudah ada diabaikan. Kode dibagi menjadi tiga file: bstree.h untuk deklarasi, bstree.cpp untuk isi fungsi, dan main.cpp untuk menjalankan ketiga soal.
+Program ini membuat circular linked list untuk menyimpan data mahasiswa, yaitu Nama, Nim, Jenis_kelamin, dan IPK. Node terakhir menunjuk kembali ke elemen First. Program dibagi ke dalam circularlist.h untuk deklarasi struct mahasiswa, ElmList, dan List beserta prototipe fungsi, circularlist.cpp untuk implementasi operasi, serta main.cpp untuk pengujian fungsi lewat bantuan createData.
+
+Operasi yang tersedia meliputi pembuatan list kosong (createList), alokasi dan dealokasi memori, penyisipan (insertFirst, insertAfter, insertLast), penghapusan (deleteFirst, deleteAfter, deleteLast), pencarian berdasarkan Nim (findElm), serta pencetakan seluruh data (printInfo). Pada main.cpp, program menambahkan beberapa data mahasiswa di awal, di akhir, dan setelah simpul tertentu yang dicari melalui findElm, lalu mencetak hasilnya dengan printInfo.
 
 ## Kesimpulan
-Dari praktikum Modul 10 tentang Tree, saya belajar bahwa data tidak harus disimpan berurutan seperti pada list, stack, atau queue. Pada tree, data tersusun bercabang dari satu root, dan Binary Search Tree memanfaatkan aturan kiri lebih kecil, kanan lebih besar agar setiap pencarian dan penyisipan hanya mengikuti satu jalur. Saya juga menyadari bahwa rekursif cocok untuk struktur ini, karena setiap subtree bentuknya sama dengan tree utama. Fungsi insert, find, hitung jumlah node, total angka, dan kedalaman cukup ditulis dengan kondisi berhenti saat node Nil, lalu memanggil dirinya sendiri ke anak kiri dan kanan. Untuk traversal, inorder menampilkan data terurut naik, sedangkan preorder dan postorder berbeda hanya pada letak perintah cetak.
+Pada praktikum Modul 13 ini, Multi Linked List digunakan untuk menghubungkan list induk dan list anak melalui pointer, agar data yang saling terkait dapat diatur dalam satu struktur. Mengelola data anak perlu mengetahui induknya berada di mana, dan saat node induk dihapus, semua anaknya yang terhubung dengan node induk tersebut juga ikut dihapus dan didealokasikan agar tidak menyisakan memori yang terpakai.
 
 ## Referensi
 
