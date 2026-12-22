@@ -4,24 +4,35 @@
 
 ## Dasar Teori
 
-### A. Konsep Dasar Multi Linked List <br/>
+### A. Konsep Dasar Graph <br/> 
 
-Multi List atau Multi Linked list merupakan sekumpulan list yang berbeda, yang memiliki suatu keterhubungan satu sama lain. Tiap elemen dalam multi linked list dapat membentuk list sendiri. Pada MLL ini, dibagi menjadi dua bagian, yaitu parent list (induk) dan child list (anak) [1].
+#### 1. Pengertian Graph 
+Graph adalah struktur data berupa himpunan tidak kosong yang terdiri dari titik simpul (node atau vertex) dan garis penghubung (edge). Dalam contoh sederhana, dua tempat seperti kost dan Common Lab dapat dianggap sebagai node, sedangkan jalan yang menghubungkan keduanya merupakan 
+edge.
 
-Struktur MLL node parent, umumnya memiliki data field, pointer ke node parent berikutnya, serta pointer yang mengarah ke sublist (child), sedangkan node child (subnode) menyimpan data turunan dan pointer ke elemen child berikutnya. Titik awal penelusuran ditandai oleh head yang bernilai NULL ketika kosong, dan node baru yang belum memiliki anak akan mengarahkan pointer sublistnya ke NULL [2]. 
-
-### B. Operasi Pada Multi Linked List 
-Operasi yang digunakan pada MLL, mirip dengan operasi yang digunkan pada Singly Linked list, dan Doubly Linked list.
-
-#### 1. Insert
-A. Insert Child: Penambahan suatu node berisi nilai dan pointer yang mengarah ke node lainnya pada sublist (list anak). Dalam penambahan elemen anak, harus diketahui terlebih dahulu elemen induknya.
+#### 1. Jenis Graph 
+Graph terbagi menjadi dua jenis, diantaranya:
 <br>
-B. Insert Parent: Penambahan suatu node berisi nilai dan pointer yang mengarah ke node lainnya pada List utama (list induk).
-
-#### 2. Delete
-A. Delete Child: Penghapusan node pada sublist (list anak). Sama dengan insert child, harus diketahui terlebih dahulu induknya, agar pengoperasian dapat dijalankan.
+1. Graph Berarah: Setiap edge memiliki arah tertentu menuju node tujuan. Jika node A terhubung ke node B, belum tentu node B juga terhubung kembali ke node A.
 <br>
-B. Delete Parent: Penghapusan node pada list utama (induk). Pada kondisi ini, jika suatu node induk dihapus, maka node child yang terhubung juga akan ikut terhapus semuanya.  
+2. Graph Tidak Berarah: Setiap edge menghubungkan dua node tanpa arah. Apabila node A terhubung ke node B, otomatis hubungan tersebut berlaku dua arah (dari A ke B dan dari B ke A).
+
+### B. Representasi Graph
+Representasi Graph dapat diwujudkan melalui dua cara, yaitu:
+<br>
+1. Array 2 Dimensi: Menyimpan keterhubungan dalam bentuk matriks yang biasanya berisi angka 1 jika dua node bertetangga dan 0 jika tidak bertetangga.
+<br>
+2. Multi Linked List: Menggunakan struktur list berkait secara dinamis, di mana node induk menyimpan data node beserta pointer ke node induk berikutnya dan ke list anak (firstEdge), sementara node anak (edge) menyimpan alamat node tujuan serta informasi tambahan seperti bobot. Metode ini dipilih pada praktikum karena sifat list yang dinamis sehingga lebih fleksibel dalam menangani perubahan jumlah data.
+
+### C. Metode Penelusuran Graph
+Terdapat dua metode penelusuran utama:
+<br>
+1. Breadth First Search (BFS): Menelusuri graph secara melebar per level (depth 0, 1, 2, dan seterusnya) dimulai dari kiri ke kanan pada tiap tingkatnya dengan bantuan struktur data queue (antrean).
+<br>
+2. Depth First Search (DFS): Menelusuri graph secara mendalam mulai dari simpul awal lalu terus masuk ke cabang/subtree-nya dengan bantuan struktur data stack (tumpukan).
+
+### D. Topological Sort
+Suatu metode yang digunakan untuk mengubah elemen dengan urutan parsial menjadi urutan linear.
 
 ## Guided
 
@@ -382,259 +393,210 @@ Di graph.cpp, fungsi CreateGraph, AlokasiNode, AlokasiEdge, InsertNode, FindNode
 
 ### 1. Latihan 
 
-#### circularlist.h
+#### graph.h
 
 ```C++
-#ifndef CLL_H
-#define CLL_H
-#include "string"
-#include <iostream>
-
+#ifndef GRAPH_H
+#define GRAPH_H
 #define Nil NULL
+#include <iostream>
 using namespace std;
 
-struct mahasiswa
-{
-    string Nama;
-    string Nim;
-    char Jenis_kelamin;
-    float IPK;
+typedef char infoGraph;
+typedef struct ElmNode *adrNode; 
+typedef struct ElmEdge *adrEdge;
+struct ElmNode {
+    infoGraph info;
+    int visited;
+    adrEdge firstEdge;
+    adrNode Next;
+}; 
+
+struct ElmEdge {
+    adrNode Node;
+    adrEdge Next;
 };
 
-typedef mahasiswa infotype;
+struct Graph {
+    adrNode first;
+}; 
 
+void CreateGraph (Graph &G);
+void InsertNode (Graph &G, infoGraph X);
+void ConnectNode (adrNode &N1, adrNode &N2);
+void PrintInfoGraph(Graph G);
 
-typedef struct ElmList *address;
-struct ElmList 
-{
-    infotype info;
-    address next;
-};
+// 2. Prosedur untuk menampilkan hasil DFS
 
-struct List
-{
-    address First;
-};
+void PrintDFS(Graph G, adrNode N);
 
-void createList(List &L);
-address alokasi(infotype x);
-void dealokasi(address &P);
-void insertFirst(List &L, address P);
-void insertAfter(List &L, address Prec, address P);
-void insertLast(List &L, address P);
-void deleteFirst(List &L, address &P);
-void deleteAfter(List &L, address Prec, address &P);
-void deleteLast(List &L, address &P);
-address findElm(List L, infotype x);
-void printInfo(List L);
+// 3. Prosedur untuk menampilkan hasil BFS
 
+void PrintBFS(Graph G, adrNode N);
 
 #endif
 ```
 
-#### circularlist.cpp
+#### graph.cpp
 ```C++
-#include "circularlist.h"
-
-void createList(List &L) {
-    L.First = Nil;
-}
-
-address alokasi(infotype x) {
-    address P = new ElmList;
-    P->info = x;
-    P->next = Nil;
-    return P;
-
-}
-
-void dealokasi(address &P) {
-    delete P;
-    P = Nil;
-}
-
-void insertFirst(List &L, address P) {
-    if (L.First == Nil) {
-        L.First = P;
-        P->next = P;
-    }else{
-        address Q = L.First;
-        while (Q->next != L.First) {
-            Q = Q->next;
-        }
-        P->next = L.First;
-        Q->next = P;
-        L.First = P;
-    }
-}
-
-void insertAfter(List &L, address Prec, address P) {
-    if (Prec != Nil) {
-        P->next = Prec->next;
-        Prec->next = P;
-    }else{
-        cout << "Node sebelumnya tidak valid\n";
-    }
-}
-
-void insertLast(List &L, address P) {
-    if (L.First == Nil) {
-        L.First = P;
-        P->next = P;
-    } else {
-        address Q = L.First;
-        while (Q->next != L.First) {
-            Q = Q->next;
-        }
-        Q->next = P;
-        P->next = L.First;
-    }
-}
-
-void deleteFirst(List &L, address &P) {
-    if (L.First == Nil) {
-        P = Nil;
-        cout << "List kosong!\n";
-    }else{
-        P = L.First;
-        if (P->next == P) {
-            L.First = Nil;
-        }else{
-            address nodeBantu = L.First;
-            while (nodeBantu->next != L.First) {
-                nodeBantu = nodeBantu->next;
-            }
-            L.First = P->next;
-            nodeBantu->next = L.First;
-        }
-        P->next = Nil;
-    }
-}
-
-void deleteAfter(List &L, address Prec, address &P) {
-    if (L.First == Nil || Prec == Nil) {
-        P = Nil;
-    }else{
-        P = Prec->next;
-        if (P == Prec) {
-            L.First = Nil;
-        }else{
-            if (P == L.First) {
-                L.First = P->next;
-            }
-            Prec->next = P->next;
-        }
-        P->next = Nil;
-    }
-}
-
-void deleteLast(List &L, address &P) {
-    if (L.First == Nil) {
-        P = Nil;
-    }else if (L.First->next == L.First) {
-        P = L.First;
-        L.First = Nil;
-        P->next = Nil;
-    }else{
-        address nodeBantu = L.First;
-        while (nodeBantu->next->next != L.First) {
-            nodeBantu = nodeBantu->next;
-        }
-        P = nodeBantu->next;
-        nodeBantu->next = L.First;
-        P->next = Nil;
-    }
+#include "graph.h"
+#include <queue>
+void CreateGraph (Graph &G) {
+    G.first = NULL;
     
 }
 
-address findElm(List L, infotype x) {
-    if (L.First == Nil) {
-        return Nil;
-    }
-    address nodeBantu = L.First;
-    do {
-        if (nodeBantu->info.Nim == x.Nim) {
-            return nodeBantu;
+void InsertNode (Graph &G, infoGraph X) {
+    adrNode nodeBaru = new ElmNode;
+    nodeBaru->info = X;
+    nodeBaru->visited = 0;
+    nodeBaru->firstEdge = NULL;
+    nodeBaru->Next = NULL;
+    adrNode P = G.first;
+    if (G.first == NULL) {
+        G.first = nodeBaru;
+    }else{
+        while (P->Next != NULL) {
+            P = P->Next;
         }
-        nodeBantu = nodeBantu->next;
-    } while(nodeBantu != L.First);
-    return Nil;
+        P->Next = nodeBaru;
+    }
 }
 
-void printInfo(List L) {
-    if (L.First == Nil) {
-        cout << "List kosong!\n";
-    }else{
-        address P = L.First;
-        do{
-            cout << "Nama   : " << P->info.Nama << endl;
-            cout << "NIM    : " << P->info.Nim << endl;
-            cout << "L/P    : " << P->info.Jenis_kelamin << endl;
-            cout << "IPK    : " << P->info.IPK << endl;
-            cout << endl;
-            P = P->next;
-        } while (P != L.First);
+void ConnectNode (adrNode &N1, adrNode &N2) {
+    if (N1 != NULL && N2 != NULL) {
+        adrEdge Edge1 = new ElmEdge;
+        Edge1->Node = N2;
+        Edge1->Next = N1->firstEdge;
+        N1->firstEdge = Edge1;
+
+        adrEdge Edge2 = new ElmEdge;
+        Edge2->Node = N1;
+        Edge2->Next = N2->firstEdge;
+        N2->firstEdge = Edge2;
+    }
+}
+
+void PrintInfoGraph(Graph G)
+{
+    adrNode nodeBantu = G.first;
+    while (nodeBantu != NULL)
+    {
+        cout << "Node " << nodeBantu->info << " terhubung ke: ";
+        adrEdge edgeBantu = nodeBantu->firstEdge;
+        while (edgeBantu != NULL)
+        {
+            cout << edgeBantu->Node->info << " ";
+            edgeBantu = edgeBantu->Next;
+        }
+        cout << endl;
+        nodeBantu = nodeBantu->Next;
+    }
+}
+
+// 2. Prosedur untuk menampilkan hasil DFS
+
+void PrintDFS(Graph G, adrNode N) {
+    if (N != NULL && N->visited == 0) {
+        N->visited = 1;
+        cout << N->info << " ";
+        adrEdge Edge = N->firstEdge;
+        while (Edge != NULL) {
+            PrintDFS(G, Edge->Node);
+            Edge = Edge->Next;
+        }
+    }
+}
+
+// 3. Prosedur untuk menampilkan hasil BFS
+
+void PrintBFS(Graph G, adrNode N) {
+    if (N == NULL) return;
+    queue<adrNode> Q;
+    Q.push(N);
+    while (!Q.empty()) {
+        adrNode x = Q.front();
+        Q.pop();
+        if (x->visited == 0) {
+            x->visited = 1;
+            cout << x->info << " ";
+            adrEdge Edge = x->firstEdge;
+            while (Edge != NULL) {
+                if (Edge->Node->visited == 0) {
+                    Q.push(Edge->Node);
+                }
+                Edge = Edge->Next;
+            }
+        }
     }
 }
 ```
 
 #### main.cpp
 ```C++
-#include "circularlist.h"
-
-address createData(string nama, string nim, char jenis_kelamin, float ipk) {
-    /**
-    * PR : mengalokasikan sebuah elemen list dengan info dengan info sesuai input
-    * FS : address P menunjuk elemen dengan info sesuai input
-    */
-    infotype x;
-    address P;
-    x.Nama = nama;
-    x.Nim = nim;
-    x.Jenis_kelamin = jenis_kelamin;
-    x.IPK = ipk;
-    P = alokasi(x);
-    return P;
-}
+#include "graph.h"
 
 int main() {
-    List L, A, B, L2;
-    address P1 = Nil;
-    address P2 = Nil;
-    infotype x;
-    createList(L);
+    Graph G;
+    CreateGraph(G);
 
-    cout << "coba insert first, last, dan after" << endl;
-    P1 = createData("Danu", "04", 'l', 4.0);
-    insertFirst(L, P1);
+    InsertNode(G, 'A');
+    InsertNode(G, 'B');
+    InsertNode(G, 'C');
+    InsertNode(G, 'D');
+    InsertNode(G, 'E');
+    InsertNode(G, 'F');
+    InsertNode(G, 'G');
+    InsertNode(G, 'H');
 
-    P1 = createData("Fahmi", "06", 'l', 3.45);
-    insertLast(L, P1);
+    adrNode nodeA = G.first;
+    adrNode nodeB = nodeA->Next;
+    adrNode nodeC = nodeB->Next;
+    adrNode nodeD = nodeC->Next;
+    adrNode nodeE = nodeD->Next;
+    adrNode nodeF = nodeE->Next;
+    adrNode nodeG = nodeF->Next;
+    adrNode nodeH = nodeG->Next;
     
-    P1 = createData("Bobi", "02", 'l', 3.71);
-    insertFirst(L, P1);
-    
-    P1 = createData("Ali", "01", 'l', 3.3);
-    insertFirst(L, P1);
-    
-    P1 = createData("Gita", "07", 'p', 3.75);
-    insertLast(L, P1);
+    ConnectNode(nodeA, nodeB);
+    ConnectNode(nodeA, nodeC);
+    ConnectNode(nodeB, nodeD);
+    ConnectNode(nodeB, nodeE);
+    ConnectNode(nodeC, nodeF);
+    ConnectNode(nodeC, nodeG);
+    ConnectNode(nodeD, nodeH);
+    ConnectNode(nodeE, nodeH);
+    ConnectNode(nodeF, nodeH);
+    ConnectNode(nodeG, nodeH);
 
-    x.Nim = "02";
-    P1 = findElm(L, x);
-    P2 = createData("Cindi", "03", 'p', 3.5);
-    insertAfter(L, P1, P2);
+    cout << "== HASIL SAMBUNGAN ANTAR NODE ==\n";
+    PrintInfoGraph(G);
 
-    x.Nim = "07";
-    P1 = findElm(L, x);
-    P2 = createData("Hilmi", "08", 'p', 3.3);
-    insertAfter(L, P1, P2);
-    
-    x.Nim = "04";
-    P1 = findElm(L, x);
-    P2 = createData("Eli", "05", 'p', 3.4);
-    insertAfter(L, P1, P2);
-    printInfo(L);
+// 2. Prosedur untuk menampilkan hasil DFS
+
+    ConnectNode(nodeG, nodeH);
+    ConnectNode(nodeF, nodeH);
+    ConnectNode(nodeE, nodeH);
+    ConnectNode(nodeD, nodeH);
+    ConnectNode(nodeC, nodeG);
+    ConnectNode(nodeC, nodeF);
+    ConnectNode(nodeB, nodeE);
+    ConnectNode(nodeB, nodeD);
+    ConnectNode(nodeA, nodeC);
+    ConnectNode(nodeA, nodeB);
+
+    cout << "\nDFS: ";
+    PrintDFS(G, nodeA);
+
+// 3. Prosedur untuk menampilkan hasil BFS
+
+    for (adrNode P = G.first; P != NULL; P = P->Next) {
+        P->visited = 0;
+    }
+
+    cout << "\nBFS: ";
+    PrintBFS(G, nodeA);
+    cout << endl;
 
     return 0;
 }
@@ -643,19 +605,25 @@ int main() {
 
 ##### Output 1 
 
-![Screenshot Output Unguided 1_1](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2013/Output%20Un/CircularList.png)
+![Screenshot Output Unguided 1_1](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2014/Output%20Un/Output(1).png)
+
+##### Output 2 
+
+[Screenshot Output Unguided 1_2](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2014/Output%20Un/Output(2).png)
+
+##### Output 3 
+
+[Screenshot Output Unguided 1_3](https://github.com/hananfahri78/Praktikum/blob/main/109082500131_Hanan%20Fahri%20Abiyyu_MODUL%2014/Output%20Un/Output(3).png)
 
 Penjelasan unguided 1 :
-Program ini membuat circular linked list untuk menyimpan data mahasiswa, yaitu Nama, Nim, Jenis_kelamin, dan IPK. Node terakhir menunjuk kembali ke elemen First. Program dibagi ke dalam circularlist.h untuk deklarasi struct mahasiswa, ElmList, dan List beserta prototipe fungsi, circularlist.cpp untuk implementasi operasi, serta main.cpp untuk pengujian fungsi lewat bantuan createData.
+Program pada latihan ini membuat graf tidak berarah (undirected graph) berisi data karakter, dengan node dan sambungannya disusun memakai pointer. Tipe data dan prototipe fungsi ada di graph.h, isinya di graph.cpp, dan pengujiannya di main.cpp. Graph hanya menyimpan pointer first ke node pertama. Tiap ElmNode berisi karakter info, penanda visited, pointer Next ke node berikutnya, dan firstEdge ke daftar sambungannya. Daftar itu tersusun dari ElmEdge, yang menyimpan alamat node tetangga di Node dan edge berikutnya di Next.
 
-Operasi yang tersedia meliputi pembuatan list kosong (createList), alokasi dan dealokasi memori, penyisipan (insertFirst, insertAfter, insertLast), penghapusan (deleteFirst, deleteAfter, deleteLast), pencarian berdasarkan Nim (findElm), serta pencetakan seluruh data (printInfo). Pada main.cpp, program menambahkan beberapa data mahasiswa di awal, di akhir, dan setelah simpul tertentu yang dicari melalui findElm, lalu mencetak hasilnya dengan printInfo.
+CreateGraph lebih dulu mengosongkan first, lalu InsertNode menambahkan node baru di akhir daftar. ConnectNode membuat dua edge secara insert first supaya sambungannya berlaku dua arah. Di main.cpp, kami memasukkan delapan node (A sampai H), menghubungkannya dengan sepuluh pasang edge, lalu menampilkan tetangga tiap node lewat PrintInfoGraph. Setelah itu, PrintDFS menelusuri graf secara rekursif mulai dari nodeA, masuk ke cabang yang belum dikunjungi. Sebelum menjalankan PrintBFS dari node yang sama, kami mengembalikan semua nilai visited ke 0 dengan perulangan for. PrintBFS memakai queue, sehingga kunjungannya menyebar tingkat demi tingkat.
 
 ## Kesimpulan
-Pada praktikum Modul 13 ini, Multi Linked List digunakan untuk menghubungkan list induk dan list anak melalui pointer, agar data yang saling terkait dapat diatur dalam satu struktur. Mengelola data anak perlu mengetahui induknya berada di mana, dan saat node induk dihapus, semua anaknya yang terhubung dengan node induk tersebut juga ikut dihapus dan didealokasikan agar tidak menyisakan memori yang terpakai.
+Melalui praktikum di Modul 14 ini, saya belajar tentang membuat graf tidak berarah dengan multi linked list dan pointer. Karena sambungannya berlaku dua arah, setiap kali menghubungkan dua node kami perlu membuat dua edge, satu di daftar milik masing-masing node. Dari modul serta pada saat praktik juga sempat mencoba dua cara penelusuran. DFS menelusuri satu jalur hingga tidak ada lagi node yang dapat dikunjungi, kemudian kembali ke node sebelumnya, sedangkan BFS mengunjungi node terdekat terlebih dahulu.
 
 ## Referensi
 
 <br>
-[1] Fakultas Informatika, Telkom University, “Modul 13: Multi Linked List,” dalam Modul Praktikum Struktur Data, Bandung, Indonesia: Telkom University, 2026, hlm. 92–101.
-<br>
-[2] Đ. Stojisavljević, E. Brtka, V. Brtka, and I. Berković, "Multi linked lists: An object-oriented approach," in Proc. 5th Int. Conf. Inf. Soc. Technol. (ICIST), Kopaonik, Serbia, 2015, pp. 391–396.
+[1] Fakultas Informatika, Telkom University, “Modul 14: Graph,” dalam Modul Praktikum Struktur Data, Bandung, Indonesia: Telkom University, 2026, hlm. 102–111.
