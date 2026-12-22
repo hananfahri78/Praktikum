@@ -11,7 +11,7 @@ Graph adalah struktur data berupa himpunan tidak kosong yang terdiri dari titik 
 edge.
 
 #### 1. Jenis Graph 
-Graph terbagi menjadi dua jenis, diantaranya: 
+Graph terbagi menjadi dua jenis, diantaranya:
 <br>
 1. Graph Berarah: Setiap edge memiliki arah tertentu menuju node tujuan. Jika node A terhubung ke node B, belum tentu node B juga terhubung kembali ke node A.
 <br>
