@@ -44,7 +44,7 @@ int main()
     }
     cout << endl;
 
-    cout << "=== REEPRESENTASI ADJAENCY LIST ===" << endl;
+    cout << "=== REPRESENTASI ADJAENCY LIST ===" << endl;
     PrintInfoGraph(G);
     cout << endl;
 

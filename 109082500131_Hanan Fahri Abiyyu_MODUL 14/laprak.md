@@ -374,7 +374,9 @@ int main()
 }
 ```
 
-Kode ini menerapkan graf berarah (directed graph) dalam bentuk adjacency list untuk menyimpan data bertipe char. Daftar node utamanya dimulai dari pointer First pada struct Graph, sedangkan tiap ElmNode memuat data info, penanda visited, pointer Next ke node berikutnya, serta firstEdge yang mengarah ke rangkaian ElmEdge berisi pointer Node tujuan dan Next. Penyusunan program dibagi ke dalam tiga file, yaitu graph.h untuk definisi struktur dan deklarasi fungsi, graph.cpp untuk isi fungsinya, serta main_3.cpp untuk pengujian
+Kode ini membuat graf berarah (directed graph) dengan adjacency list untuk menyimpan data bertipe char. Pointer First pada struct Graph menunjuk ke awal daftar node. Setiap ElmNode berisi info, penanda visited, pointer Next ke node berikutnya, dan firstEdge ke daftar edge miliknya. Pada ElmEdge, ada pointer Node ke node tujuan dan Next ke edge berikutnya. Programnya terdiri atas tiga file: graph.h untuk struktur dan deklarasi fungsi, graph.cpp untuk isi fungsi, dan main_3.cpp untuk pengujian.
+
+Di graph.cpp, fungsi CreateGraph, AlokasiNode, AlokasiEdge, InsertNode, FindNode, dan ConnectNode dipakai untuk membentuk node dan arah koneksinya, sedangkan PrintInfoGraph menampilkan daftar koneksi tiap node. Saat sebuah node dihapus, DeleteNode melepasnya dari daftar utama, lalu memanggil DisconnectNode untuk memutus semua edge dari node lain yang menuju ke sana sebelum memorinya dibebaskan. Untuk penelusuran, PrintBFS memakai queue dan PrintDFS memakai stack. Keduanya lebih dulu memanggil ResetVisited supaya nilai visited semua node kembali 0. Pengujian di main_3.cpp dimulai dengan menambahkan enam node (A sampai F) dan delapan edge. Program kemudian menampilkan adjacency list serta hasil BFS dan DFS dari node A. Berikutnya, node E dihapus dan dicek dengan FindNode untuk memastikan penghapusannya. Terakhir, struktur graf dan hasil kedua traversal ditampilkan lagi.
 
 ## Unguided
 
